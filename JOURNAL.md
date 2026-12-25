@@ -6,7 +6,7 @@
 > [!NOTE]
 > This devlog is mirrored from [Half Life](https://halflife.hackclub.com) ([open the project](https://halflife.hackclub.com/projects/cmuvsuqt400st01ossxq694a6)). Editing it here will not change the platform's copy, and the next sync overwrites this file.
 
-> A tiny motion-controlled digital pet, basically a desktop Tamagotchi. Totally not a Starboy.
+> A tiny motion-controlled digital pet! Space-themed board with a cute star pet that reacts to your movements!
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
@@ -25,10 +25,3 @@
 [Timelapse](https://lookout.hackclub.com/api/media/c724dd06-48c2-42ff-abc7-86da209f8172/video.mp4)
 
 [Timelapse](https://lookout.hackclub.com/api/media/affab29f-5d14-4689-a282-8d2b4a9d40b1/video.mp4)
-
-## What I Did
-I first started off by setting up all the components in the Schematic editor.
-Then I transferred the Schematic editor information to the PCB editor and moved the components in the star-shaped way
-After creating the board and wiring, I added images (of stars, aliens, and other space things) through the image converter on kicad. 
-Once I was done with that, I added code to the arduino program and made some changes, like adding a sparkle effect.
-Finally, I created my custom start pet and I added it to the code.
