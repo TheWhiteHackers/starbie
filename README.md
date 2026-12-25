@@ -1,15 +1,24 @@
 # Starbie!
 
 ## A tiny motion-controlled digital pet, basically a desktop Tamagotchi. Totally not a Starboy.
-## Part of the Half Life program!
+### Part of the Half Life program!
 
-In my version, I decided to go with a star and space theme!
-Using the image converter in kicad, I added a bunch of stars, aliens, and space objects.
+In my version, I went with a **star and space theme**! Using the image converter in KiCad, I added stars, aliens, and space objects to the PCB. I also replaced the default pet in the Arduino code with my own custom **32×32 star pet**, drawn using Piskel to match the space theme.
 
-I additionally added my own pet to the arduino code instead of the default pet.
-I wanted my pet to stay with the space theme, so I made my pet a star. I used an online pixel drawing site to create it.
+**Tools & sites used:** KiCad (Image Converter, Schematic Editor, PCB Editor), GitHub, Canva, Arduino IDE, and Piskel.
 
-The sites I used: kicad (img converter, pcb editor, schematic editor), github, canva, arduino, piskel
+## How It Works & Controls
+
+Starbie runs on a **Seeed XIAO ESP32-C3** with a 128×64 OLED screen, an MPU6050 motion sensor, a DHT11 temperature/humidity sensor, and two mechanical switches (buttons). It wanders across the screen, reacts to tilts and shakes, and saves its **Joy**, **Energy**, and **Fullness** stats (0–100) to flash memory so progress persists across reboots without draining while sitting idle.
+
+* **Pet View (Default):** Starbie walks back and forth across the screen with a blinking sparkle.
+  * **Shake:** Wakes Starbie up if napping, plays a shake animation, and updates stats (`Joy +5`, `Energy -2`, `Fullness -1`).
+* **Radial Menu (`Button 1`):** Opens a 4-way menu that auto-calibrates to the angle you're holding the board. Tilt to move the ball into a sector and press `Button 1` again to confirm:
+  * **NAP (Top):** `Joy +1`, `Energy +18`, `Fullness -4` — sleeps for 48 seconds with floating `z`s.
+  * **PLAY (Right):** `Joy +12`, `Energy -9`, `Fullness -5` — runs two fast laps with rising hearts.
+  * **DANCE (Bottom):** `Joy +3`, `Energy +2`, `Fullness +18` — wiggles and jumps.
+  * **PET (Left):** `Joy +7`, `Energy 0`, `Fullness 0` — jumps and emits hearts.
+* **Stats View (`Button 2`):** Toggles a screen showing progress bars for `JOY`, `ENERGY`, and `FULL`, plus live temperature (`°C`) and humidity (`%`) from the DHT11.
 
 #### Schematic Editor
 ![schematic editor](imgs/schematiceditor.png)
